@@ -3,7 +3,7 @@ interface FilmCardProps {
     year: number, 
     genre: string, 
     rating: number, 
-    watched: boolean, 
+    watched: boolean,
     onToggleWatched: (title: string) => void
 }
 

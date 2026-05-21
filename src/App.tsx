@@ -1,6 +1,8 @@
 import FilmCard from "./components/FilmCard"
+import { useWatchlist } from "./hooks/useWatchlist"
+import type { Film } from "./types/film.types";
 
-  const films = [
+const initialFilms:Film[] = [
     {
       title: 'Shrek',
       year: 2001,
@@ -21,17 +23,19 @@ import FilmCard from "./components/FilmCard"
       genre: 'Sci-fi',
       rating: 8.7,
       watched: true,
-    },
+    }, 
   ];
+  
 
 function App() {
+  const { films, toggleWatched, markAllAsWatched,} = useWatchlist(initialFilms);
 
-  const handleToggleWatched = (title: string) => {
-    console.log(`Zmenit stav pozretia filmu: ${title}`);
-  };  
   return (
     <div>
       <h1>Moje filmy</h1>
+
+      <button onClick={markAllAsWatched}>Oznacit vsetky ako pozrete</button>
+
       {films.map((film) => (
         <FilmCard
           key={film.title}
@@ -40,7 +44,7 @@ function App() {
           genre={film.genre}
           rating={film.rating}
           watched={film.watched}
-          onToggleWatched={handleToggleWatched}
+          onToggleWatched={toggleWatched}
         />
       ))}
     </div>
