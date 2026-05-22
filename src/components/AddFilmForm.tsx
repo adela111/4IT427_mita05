@@ -26,6 +26,7 @@ function AddFilmForm() {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <h2 className={styles.title}>Pridať film</h2>
+      <div className={styles.fields}>
       <div className={styles.field}>
         <label className={styles.label} htmlFor="title">Názov:</label>
         <input
@@ -72,6 +73,7 @@ function AddFilmForm() {
           onChange={(e) => setRating(e.target.value)}
           required
         />
+      </div>
       </div>
       <button type="submit" className={styles.button}>
         Pridať film
