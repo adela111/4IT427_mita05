@@ -1,9 +1,13 @@
 import {createContext, useState, useEffect, type ReactNode} from "react";
 import type { Film } from "../types/film.types";
+import { useQuery } from "@tanstack/react-query";
+import {fetchFilms} from "../api/films";
 
 type WatchlistContextValue = {
     films: Film[];
-    addFilm: (film: Film) => void;
+    loading: boolean;
+    error: string | null;
+    addFilm: (film: Omit<Film, 'id'>) => void;
     removeFilm: (id: string) => void;
     toggleWatched: (id: string) => void;
     markAllAsWatched: () => void;
@@ -11,43 +15,20 @@ type WatchlistContextValue = {
 
 export const WatchlistContext = createContext<WatchlistContextValue|null>(null);
 
-const initialFilms: Film[] = [
-    {
-    id: "1",
-    title: "Shrek",
-    year: 2001,
-    genre: "Animovaný",
-    rating: 8.0,
-    watched: true,
-    },
-    {
-    id: "2",
-    title: "Pán prsteňov",
-    year: 2001,
-    genre: "Fantasy",
-    rating: 8.8,
-    watched: false,
-    },
-    {
-    id: "3",
-    title: "Matrix",
-    year: 1999,
-    genre: "Sci-fi",
-    rating: 8.7,
-    watched: true,
-    },];
-
-
-
 interface WatchlistProviderProps {
     children: ReactNode;
 }
 
 export function WatchlistProvider({children}:WatchlistProviderProps) {
-    const [films, setFilms] = useState<Film[]>(initialFilms); 
+    const { data, isLoading, error } 
+    = useQuery({
+        queryKey: ['films'],
+        queryFn: fetchFilms,
+    });
+    const [films, setFilms] = useState<Film[]>([]); 
 
-    const addFilm = (film: Film) => {
-        setFilms(prev => [...prev, film]);
+    const addFilm = (film: Omit<Film, 'id'>) => {
+        setFilms(prev => [...prev, {...film, id: Date.now().toString()}]);
     }
 
     const removeFilm = (id: string) => {
@@ -70,8 +51,14 @@ export function WatchlistProvider({children}:WatchlistProviderProps) {
         document.title = `Pozreté: ${watchedCount}/${totalCount}`;
     }, [films]);
 
+    useEffect(() => {
+        if (data && films.length === 0) {
+            setFilms(data);
+        }
+    },[data, films.length]);
+
     return (
-        <WatchlistContext.Provider value={{ films, addFilm, removeFilm, toggleWatched, markAllAsWatched }}>
+        <WatchlistContext.Provider value={{ films, loading: isLoading, error: error? (error as Error).message : null, addFilm, removeFilm, toggleWatched, markAllAsWatched }}>
             {children}
         </WatchlistContext.Provider>
     );

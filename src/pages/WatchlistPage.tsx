@@ -5,11 +5,21 @@ import styles from "../App.module.css";
 function WatchlistPage() {
   const {
     films,
+    loading,
+    error,
     toggleWatched,
     markAllAsWatched,
     removeFilm,
   } = useWatchlist();
 
+  if (loading) {
+    return <p>Načítavam filmy...</p>;
+  }
+
+  if (error) {
+    return <p>Chyba pri načítavaní filmov: {error}</p>;
+  }
+  
   const watchedCount = films.filter(film => film.watched).length;
 
   return (

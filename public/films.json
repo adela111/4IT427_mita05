@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "title": "Shrek",
+    "year": 2001,
+    "genre": "Animovaný",
+    "rating": 8.0,
+    "watched": true
+  },
+  {
+    "id": "2",
+    "title": "Pán prsteňov",
+    "year": 2001,
+    "genre": "Fantasy",
+    "rating": 8.8,
+    "watched": false
+  },
+  {
+    "id": "3",
+    "title": "Matrix",
+    "year": 1999,
+    "genre": "Sci-fi",
+    "rating": 8.7,
+    "watched": true
+  },
+  {
+    "id": "4",
+    "title": "Forrest Gump",
+    "year": 1994,
+    "genre": "Drama",
+    "rating": 8.8,
+    "watched": false
+  },
+  {
+    "id": "5",
+    "title": "Inception",
+    "year": 2010,
+    "genre": "Sci-fi",
+    "rating": 8.8,
+    "watched": false
+  }
+]

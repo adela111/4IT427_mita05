@@ -11,7 +11,7 @@ function AddFilmForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    addFilm({  id: crypto.randomUUID(),
+    addFilm({
   title,
   year: Number(year),
   genre,
