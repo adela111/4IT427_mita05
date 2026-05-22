@@ -1,27 +1,14 @@
-import {useEffect, useState } from "react"
-import type { Film } from "../types/film.types"
+import { useContext } from "react";
+import { WatchlistContext } from "../context/WatchlistContext";
 
-export function useWatchlist(initialFilms:Film[]) {
-    const [films, setFilms] = useState<Film[]>(initialFilms);
+export function useWatchlist() {
+  const context = useContext(WatchlistContext);
 
-    const toggleWatched = (title: string) => {
-        setFilms(prev=>
-          prev.map(film=>
-            film.title === title ? {...film, watched: !film.watched} : film)
-        );
-      };  
-    
-    const markAllAsWatched = () => {
-        setFilms(prev=>
-          prev.map(film=> ({...film, watched: true}))
-        );
-      }
-      
-      
-    useEffect(() => {
-        const watchedCount = films.filter(film => film.watched).length;
-        console.log(document.title);
-        document.title = `Pozretych ${watchedCount} z ${films.length} filmov`;
-    },[films]);
-    return { films, toggleWatched, markAllAsWatched };
+  if (!context) {
+    throw new Error(
+      "useWatchlist must be used inside WatchlistProvider"
+    );
+  }
+
+  return context;
 }
