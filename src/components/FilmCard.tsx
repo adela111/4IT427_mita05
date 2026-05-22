@@ -1,3 +1,5 @@
+import styles from "./FilmCard.module.css"
+
 interface FilmCardProps {
     id: string,
     title: string, 
@@ -22,7 +24,7 @@ function FilmCard({
     const isRatingValid = rating >=1 && rating <=10;
 
     return (
-        <div>
+        <div className={`${styles.card} ${watched ? styles.watched : ""}`}>
             <h2>{title}</h2>
             <p>Rok: {year}</p>
             <p>Žáner: {genre}</p>
@@ -30,11 +32,11 @@ function FilmCard({
                 Hodnotenie:{" "}
                 {isRatingValid ? rating : "Neplatné hodnotenie"}/10
             </p>
-            {watched && <p>✓ Pozrete</p> }
-            <button onClick={() => onToggleWatched(id)}>
+            {watched && <p className={styles.badge}>✓ Pozrete</p> }
+            <button className={styles.button} onClick={() => onToggleWatched(id)}>
                 Zmenit stav pozretia
             </button>
-            <button onClick={() => onRemove(id)}>
+            <button className={styles.button} onClick={() => onRemove(id)}>
                 Odstranit film
             </button>
         </div>

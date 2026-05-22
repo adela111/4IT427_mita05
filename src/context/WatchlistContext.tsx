@@ -1,4 +1,4 @@
-import {createContext, useState} from "react";
+import {createContext, useState, useEffect, type ReactNode} from "react";
 import type { Film } from "../types/film.types";
 
 type WatchlistContextValue = {
@@ -11,31 +11,40 @@ type WatchlistContextValue = {
 
 export const WatchlistContext = createContext<WatchlistContextValue|null>(null);
 
-export function WatchlistProvider({children}:{children: React.ReactNode}) {
-    const [films, setFilms] = useState<Film[]>([  {
+const initialFilms: Film[] = [
+    {
     id: "1",
     title: "Shrek",
     year: 2001,
     genre: "Animovaný",
     rating: 8.0,
     watched: true,
-  },
-  {
+    },
+    {
     id: "2",
     title: "Pán prsteňov",
     year: 2001,
     genre: "Fantasy",
     rating: 8.8,
     watched: false,
-  },
-  {
+    },
+    {
     id: "3",
     title: "Matrix",
     year: 1999,
     genre: "Sci-fi",
     rating: 8.7,
     watched: true,
-  },]);
+    },];
+
+
+
+interface WatchlistProviderProps {
+    children: ReactNode;
+}
+
+export function WatchlistProvider({children}:WatchlistProviderProps) {
+    const [films, setFilms] = useState<Film[]>(initialFilms); 
 
     const addFilm = (film: Film) => {
         setFilms(prev => [...prev, film]);
@@ -54,6 +63,12 @@ export function WatchlistProvider({children}:{children: React.ReactNode}) {
     const markAllAsWatched = () => {
         setFilms(prev => prev.map(film => ({...film, watched: true})));
     }
+
+    useEffect(() => {
+        const watchedCount = films.filter(film => film.watched).length;
+        const totalCount = films.length;
+        document.title = `Pozreté: ${watchedCount}/${totalCount}`;
+    }, [films]);
 
     return (
         <WatchlistContext.Provider value={{ films, addFilm, removeFilm, toggleWatched, markAllAsWatched }}>

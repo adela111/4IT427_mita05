@@ -1,62 +1,66 @@
 import { useState } from "react";
 import { useWatchlist } from "../hooks/useWatchlist";
+import styles from "./AddFilmForm.module.css"
 
 function AddFilmForm() {
   const { addFilm } = useWatchlist();
   const [title, setTitle] = useState("");
-  const [year, setYear] = useState(2000);
+  const [year, setYear] = useState("");
   const [genre, setGenre] = useState("");
-  const [rating, setRating] = useState(0);
+  const [rating, setRating] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     addFilm({  id: crypto.randomUUID(),
   title,
-  year,
+  year: Number(year),
   genre,
-  rating,
+  rating: Number(rating),
   watched: false,});
     setTitle("");
-    setYear(2000);
+    setYear("");
     setGenre("");
-    setRating(0);
+    setRating("");
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Pridať film</h2>
-      <div>
-        <label htmlFor="title">Názov:</label>
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <h2 className={styles.title}>Pridať film</h2>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="title">Názov:</label>
         <input
           type="text"
           id="title"
           value={title}
+          className={styles.input}
           onChange={(e) => setTitle(e.target.value)}
           required
         />
       </div>
-      <div>
-        <label htmlFor="year">Rok:</label>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="year">Rok:</label>
         <input
           type="number"
           id="year"
           value={year}
-          onChange={(e) => setYear(parseInt(e.target.value))}
+          className={styles.input}
+          onChange={(e) => setYear(e.target.value)}
           required
         />
       </div>
-      <div>
-        <label htmlFor="genre">Žáner:</label>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="genre">Žáner:</label>
         <input
           type="text"
           id="genre"
           value={genre}
+          className={styles.input}  
           onChange={(e) => setGenre(e.target.value)}
           required
         />
       </div>
-      <div>
-        <label htmlFor="rating">Hodnotenie:</label>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="rating">Hodnotenie:</label>
         <input
           type="number"
           id="rating"
@@ -64,11 +68,14 @@ function AddFilmForm() {
           min="0"
           max="10"
           value={rating}
-          onChange={(e) => setRating(parseFloat(e.target.value))}
+          className={styles.input}
+          onChange={(e) => setRating(e.target.value)}
           required
         />
       </div>
-      <button type="submit">Pridať film</button>
+      <button type="submit" className={styles.button}>
+        Pridať film
+      </button>
     </form>
   );
 }
